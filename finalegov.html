@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Governance Mindmap</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<!-- FontAwesome for Home Icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+    /* ===== BharatNet Button ===== */
+.bharatnet-button {
+    position: absolute;
+    top: 15px; /* Adjust vertical position */
+    left: 20px; /* Align with home icon */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #054187, #0366C2);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.95em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(5, 65, 135, 0.4);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    gap: 8px;
+    z-index: 20;
+}
+
+.bharatnet-button:hover {
+    background: linear-gradient(135deg, #FF9933, #E68A1F);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 153, 51, 0.5);
+}
+
+.bharatnet-button:active {
+    transform: translateY(0);
+}
+
+.bharatnet-button i {
+    font-size: 1.2em;
+}
+
+.bharatnet-button span {
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+/* ===== Body ===== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom right, #FF9933, #FFFFFF, #138808);
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ===== Home Icon ===== */
+.home-icon {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.2em;
+    color: white;
+    background: linear-gradient(135deg, #054187, #0366C2);
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(5, 65, 135, 0.4);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 600;
+    z-index: 20;
+}
+.home-icon:hover {
+    background: linear-gradient(135deg, #FF9933, #E68A1F);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 153, 51, 0.5);
+}
+.home-icon:active {
+    transform: translateY(0);
+}
+
+/* ===== Main Heading ===== */
+h1 {
+    font-family: 'Bebas Neue', cursive;
+    color: #054187;
+    font-size: 3em;
+    margin: 0;
+    letter-spacing: 3px;
+    text-shadow: 6px 6px 20px rgba(0,0,0,0.7), 0 0 40px rgba(255,153,51,0.5), 0 0 60px rgba(19,136,8,0.3);
+    text-align: center;
+    position: absolute;
+    top: 12px;
+    width: 100%;
+    z-index: 10;
+}
+
+/* ===== Mindmap Container ===== */
+.mindmap {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: calc(100vh - 260px);
+    max-width: 100%;
+    gap: 8px;
+    flex-wrap: nowrap;
+    position: relative;
+    padding: 0;
+    margin-top: 180px;
+    margin-bottom: 80px;
+    align-items: center;
+}
+
+/* ===== Subsections ===== */
+.subsection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 23%;
+    height: 100%;
+    background: #fefefe; /* Light color grid */
+    border-radius: 12px;
+    padding: 15px 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+.subsection:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+    background: #ffffff; /* Slightly brighter on hover */
+}
+
+/* ===== Subsection Heading ===== */
+.subsection h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.50em;
+    font-weight: 900;
+    color: #FF9933;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* ===== Connecting Line ===== */
+.line {
+    width: 2px;
+    height: 15px;
+    background: linear-gradient(to bottom, #FF9933, #FFFFFF, #138808);
+    margin: 5px 0;
+    border-radius: 2px;
+}
+
+
+/* ===== Content Box ===== */
+.content {
+    background: rgba(255,255,255,0.95);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1.15em;
+    font-weight: 500;
+    color: #054187;
+    text-align: left;
+    line-height: 1.6em;
+    font-family: 'Poppins', sans-serif;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.content p {
+    background: linear-gradient(to right, #FF9933 0%, #FF9933 25%, #138808 25%, #138808 50%, #FF9933 50%, #FF9933 75%, #138808 75%, #138808 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.content p {
+    margin: 8px 0;
+    font-weight: 500;
+    position: relative;
+    padding-left: 18px;
+}
+
+.content p::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #FF9933;
+    font-size: 1.2em;
+    top: 0;
+}
+
+/* ===== Highlight Keywords ===== */
+.content span.saffron {
+    color: #FF9933;
+    font-weight: 600;
+}
+.content span.green {
+    color: #138808;
+    font-weight: 600;
+}
+.content span.blue {
+    color: #054187;
+    font-weight: 600;
+}
+.content em {
+    font-style: italic;
+}
+
+/* ===== Horizontal Tricolor Connector ===== */
+.mindmap::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(to right, #FF9933 33%, #FFFFFF 33% 66%, #138808 66%);
+    z-index: 0;
+}
+
+/* Bring subsections above connector */
+.subsection {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 1100px) {
+    .subsection {
+        width: 48%;
+    }
+    .mindmap {
+        flex-wrap: wrap;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .subsection {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <!-- BharatNet Button -->
+<button class="bharatnet-button" onclick="window.location.href='bharatnet.html';">
+    <i class="fas fa-indian-rupee-sign"></i>
+    <span>BharatNet</span>
+</button>
+
+
+<!-- Home Icon -->
+<button class="home-icon" onclick="window.location.href='index.html';"><i class="fas fa-home"></i></button>
+
+<h1>E-Governance Mindmap</h1>
+
+<div class="mindmap">
+
+    <div class="subsection">
+        <h2>What is E-Governance?</h2>
+        <div class="line"></div>
+        <div class="content">
+           <p><span class="saffron">E-Governance</span> uses <span class="blue">ICT</span> to provide services and enable <span class="green">citizen, business, and government</span> transactions efficiently and transparently.</p>
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h2>Applications of E-Governance</h2>
+        <div class="line"></div>
+        <div class="content">
+          <p><span class="saffron">Digital Public Services</span></p>
+          <p><span class="green">G2C</span> - Government to Citizen</p>
+          <p><span class="green">G2B</span> - Government to Business</p>
+          <p><span class="green">G2G</span> - Government to Government</p>
+          <p><span class="green">G2N</span> - Government to NGO</p>
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h2>Impact of E-Governance</h2>
+        <div class="line"></div>
+        <div class="content">
+             <p>Makes governance <span class="saffron">faster</span>, <span class="green">transparent</span>, <span class="blue">accountable</span>, and <em>inclusive</em> for citizens and government.</p>
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h2>Usage of E-Governance</h2>
+        <div class="line"></div>
+        <div class="content">
+          <p><span class="green">Citizen services</span>, <span class="green">business facilitation</span>, <span class="green">internal operations</span>, <span class="green">healthcare</span>, and <span class="green">education</span> services delivery.</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

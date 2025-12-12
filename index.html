@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emerging Technology and Digital Infrastructure</title>
+
+<!-- Digital Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* GENERAL STYLING */
+*{box-sizing:border-box}
+html,body{height:100%}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-image: url("https://wallpapers.com/images/hd/neon-purple-futuristic-city-xl3t56rpdqq3vqig.jpg");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+/* PARTICLES BACKGROUND */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300%;
+    height: 300%;
+    z-index: -3;
+    pointer-events: none;
+    background: transparent;
+}
+
+/* TEXT OUTLINE */
+h1, .navbar a, .crawl {
+    -webkit-text-stroke: 1px white;
+}
+
+/* PAGE TITLE */
+h1 {
+    text-align: center;
+    font-size: 24px;
+    color: #ffffffee;
+    position: absolute;
+    top: 5px;
+    width: 100%;
+    animation: hologramGlow 3s infinite alternate;
+    margin: 0;
+    padding: 6px 0;
+}
+
+@keyframes hologramGlow {
+    0% { text-shadow: 0 0 10px #8a2eff, 0 0 20px #ff00ff; opacity: 0.8; }
+    100% { text-shadow: 0 0 30px #5c13e4, 0 0 60px #b80db8; opacity: 1; }
+}
+
+/* NAVIGATION BAR */
+.navbar {
+    background: linear-gradient(to right, #e100ffad, #000000);
+    padding: 16px;
+    position: absolute;
+    top: 70px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 20px #7b00ff;
+    z-index: 50;
+}
+
+.navbar a {
+    color: rgb(149, 38, 223);
+    font-size: 20px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-shadow: 0 0 5px #fff, 0 0 10px #ff00ff;
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.15);
+    box-shadow: 0 0 15px #cc66ff, 0 0 25px #ff99ff;
+}
+
+/* STAR WARS TEXT SECTION */
+.star-wars-container {
+    position: absolute;
+    top: 160px;
+    left: 300px;
+    width: calc(100% - 300px);
+    height: calc(100vh - 160px);
+    perspective: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 40;
+}
+
+.crawl {
+    font-size: 40px;
+    font-weight: 900;
+    width: 65%;
+    text-align: center;
+    color: aqua;
+    transform-origin: 50% 100%;
+    position: absolute;
+    animation: hologramEffect 3s infinite alternate;
+}
+
+@keyframes hologramEffect {
+    0% { filter: drop-shadow(0 0 5px #ff66ff); opacity: 0.9; }
+    100% { filter: drop-shadow(0 0 15px #cc00ff); opacity: 1; }
+}
+
+@keyframes crawlAnimation {
+    0%   { transform: rotateX(25deg) translateY(100%); opacity: 1; }
+    100% { transform: rotateX(25deg) translateY(-250%); opacity: 0; }
+}
+
+/* LEFT SCROLLER */
+.side-image-frame {
+    width: 440px;
+    height: 75vh;
+    overflow: hidden;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #3a005e, #000000);
+    padding: 6px;
+    position: absolute;
+    top: 150px;
+    left: 15px;
+    z-index: 1000;
+}
+
+.image-slider {
+    display: flex;
+    gap: 8px;
+    transition: transform 1s ease;
+}
+
+.image-slider img {
+    width: 440px;
+    height: calc(75vh - 20px);
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIXED AUDIO PLAYER (WORKING) -->
+<audio id="bgmusic" muted loop>
+    <source src="interstellar-355703.mp3" type="audio/mp3">
+</audio>
+
+<script>
+document.addEventListener("click", function () {
+    const bg = document.getElementById("bgmusic");
+    bg.muted = false;
+    bg.play();
+}, { once: true });
+</script>
+
+<canvas id="particles"></canvas>
+
+<h1>Emerging Technology and Digital Infrastructure Of Rising India</h1>
+
+<div class="navbar">
+    <a href="governmentfinal.html"><i class="fas fa-landmark"></i>Government</a>
+    <a href="quantumfinal.html"><i class="fas fa-atom"></i>Quantum Computing</a>
+    <a href="Final_Chatbot.html"><i class="fas fa-robot"></i>Chatbot</a>
+    <a href="test.html"><i class="fas fa-gamepad"></i>Quiz and Games</a>
+    <a href="finalegov.html"><i class="fas fa-globe"></i>E-Governence</a>
+</div>
+
+<!-- IMAGE SLIDER -->
+<div class="side-image-frame">
+    <div class="image-slider" id="imageSlider">
+        <a href="agri.html"><img src="https://ideogram.ai/assets/progressive-image/balanced/response/sJUvHy-HSgWuWGT3xA48sw"></a>
+        <a href="manufac.html"><img src="https://ideogram.ai/assets/progressive-image/balanced/response/g2NZN1DVSjiGBjuuteq-9A"></a>
+        <a href="finance.html"><img src="https://ideogram.ai/assets/image/lossless/response/xoYQ9Fc5Qr2QGY0oHdX_rA"></a>
+        <a href="logistics.html"><img src="https://ideogram.ai/assets/image/lossless/response/KXF9sbUnSZynwomaypYb8w"></a>
+        <a href="emerging tech.html"><img src="https://ideogram.ai/assets/image/lossless/response/sQTMQSs0StGXcf6Wun8RVA"></a>
+    </div>
+</div>
+
+<div class="star-wars-container">
+    <div id="crawlText" class="crawl"></div>
+</div>
+
+<script>
+/* STAR WARS TEXT */
+const slides = [
+    "Emerging technology refers to innovative tools and systems such as artificial intelligence, robotics, blockchain, biotechnology, and quantum computing.",
+    "Digital infrastructure includes high-speed internet, cloud platforms, data centers, and secure networks. It is the backbone of modern technology.",
+    "Together, emerging tech and digital infrastructure are reshaping the world—from smart cities to self-driving cars and advanced healthcare.",
+    `THANK YOU FOR USING THIS WEBSITE.<br>
+    THIS WEBSITE WAS CREATED BY STUDENTS OF CLASS 8.<br>
+    SPECIAL THANKS TO EVERYONE WHO HELPED THIS WEBSITE COME TO LIFE.<br>
+    WEBSITE TEMPLATE - ANAY AND SHARVA<br>
+    STORYBOARDS - ADHRIT<br>
+    GAMES - SUKHMEET AND ADHRIT<br>
+    CHATBOT - VEDANG<br>
+    VIRTUAL PHOTOBOOTH- VEDANG<br>
+    THANK YOU`
+];
+
+let index = 0;
+const crawl = document.getElementById("crawlText");
+const crawlDuration = 35000;
+
+function playSlide() {
+    crawl.style.animation = "none";
+    void crawl.offsetWidth;
+
+    crawl.innerHTML = slides[index];
+    crawl.style.animation = `crawlAnimation ${crawlDuration}ms linear`;
+
+    index = (index + 1) % slides.length;
+    setTimeout(playSlide, crawlDuration);
+}
+playSlide();
+
+/* LEFT SLIDER */
+const slider = document.getElementById('imageSlider');
+const slidesArr = Array.from(slider.children);
+let currentIndex = 0;
+
+function showNextSlide() {
+    currentIndex = (currentIndex + 1) % slidesArr.length;
+    const offset = (440 + 8) * currentIndex;
+    slider.style.transform = `translateX(-${offset}px)`;
+}
+setInterval(showNextSlide, 1500);
+</script>
+
+</body>
+</html>
